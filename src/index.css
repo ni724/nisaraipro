@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#131314] text-[#e3e3e3] antialiased;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #3c3d3e;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #4e4f50;
+  }
+}
+
+/* Markdown specific styles */
+.prose pre {
+  @apply rounded-xl p-4 my-4 overflow-x-auto;
+}
+
+.prose code {
+  @apply bg-[#2b2c2d] px-1.5 py-0.5 rounded text-blue-400 font-mono text-sm;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 text-gray-300;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  @apply text-white font-bold mt-6 mb-4;
+}
+
+.prose p {
+  @apply mb-4 last:mb-0;
+}
+
+.prose ul, .prose ol {
+  @apply ml-6 mb-4 space-y-2;
+}
+
+.prose li {
+  @apply list-disc;
+}
